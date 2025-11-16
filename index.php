@@ -59,7 +59,9 @@ $recent_siswa_result = mysqli_query($conn, $recent_siswa_query);
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
-            background-color: #f8f9fa;
+            background-image: url(assets/img/bg-profil.jpg);
+            background-size: cover;
+            background-position: center;
         }
 
         .sidebar {
@@ -199,9 +201,6 @@ $recent_siswa_result = mysqli_query($conn, $recent_siswa_query);
                     <div class="btn-toolbar mb-2 mb-md-0">
                         <div class="btn-group me-2">
                             <button type="button" class="btn btn-sm btn-outline-secondary">
-                                <i class="fas fa-download me-1"></i> Export
-                            </button>
-                            <button type="button" class="btn btn-sm btn-outline-secondary">
                                 <i class="fas fa-calendar me-1"></i> Hari Ini
                             </button>
                         </div>
@@ -291,57 +290,6 @@ $recent_siswa_result = mysqli_query($conn, $recent_siswa_query);
                     </div>
                 </div>
 
-                <!-- Grafik dan Tabel -->
-                <div class="row">
-                    <div class="col-lg-6 mb-4">
-                        <div class="card shadow">
-                            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                                <h6 class="m-0 font-weight-bold text-primary">Statistik Siswa per Kelas</h6>
-                                <div class="dropdown no-arrow">
-                                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
-                                    </a>
-                                    <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in">
-                                        <a class="dropdown-item" href="#">Aksi</a>
-                                        <a class="dropdown-item" href="#">Aksi lain</a>
-                                        <div class="dropdown-divider"></div>
-                                        <a class="dropdown-item" href="#">Lainnya</a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <div class="chart-area">
-                                    <canvas id="siswaPerKelasChart"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-6 mb-4">
-                        <div class="card shadow">
-                            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                                <h6 class="m-0 font-weight-bold text-primary">Statistik Guru per Mapel</h6>
-                                <div class="dropdown no-arrow">
-                                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink2" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
-                                    </a>
-                                    <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in">
-                                        <a class="dropdown-item" href="#">Aksi</a>
-                                        <a class="dropdown-item" href="#">Aksi lain</a>
-                                        <div class="dropdown-divider"></div>
-                                        <a class="dropdown-item" href="#">Lainnya</a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <div class="chart-pie pt-4 pb-2">
-                                    <canvas id="guruPerMapelChart"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Tabel Data Terbaru -->
                 <div class="row">
                     <div class="col-lg-6 mb-4">
@@ -397,6 +345,7 @@ $recent_siswa_result = mysqli_query($conn, $recent_siswa_query);
                                                 <th>Nama</th>
                                                 <th>NIS</th>
                                                 <th>Kelas</th>
+                                                <th>Email</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -408,6 +357,7 @@ $recent_siswa_result = mysqli_query($conn, $recent_siswa_query);
                                                         <td><?php echo htmlspecialchars($siswa['nama']); ?></td>
                                                         <td><?php echo htmlspecialchars($siswa['NIS']); ?></td>
                                                         <td><?php echo htmlspecialchars($siswa['kelas'] ?: '-'); ?></td>
+                                                        <td><?php echo htmlspecialchars($siswa['email'] ?: '-'); ?></td>
                                                     </tr>
                                                 <?php
                                                 endwhile;
